@@ -5,9 +5,14 @@ import { useComponentTheme } from "../Theme";
 interface Props extends ImageProps {
     size?: number;
     style?: ImageStyle;
+    alt?: string;
 }
 
-export default function Image({ size, style, ...props }: Props) {
+export default function Image({ size, style, alt, ...props }: Props) {
     const { theme } = useComponentTheme('Image');
-    return <DefaultImage {...props} style={{ width: size, height: size, ...theme.style as ImageStyle, ...style }} />;
+    return <DefaultImage {...props}
+        accessibilityLabel={alt}
+        accessible={!!alt}
+        style={{ width: size, height: size, ...theme.style as ImageStyle, ...style }}
+    />;
 }
