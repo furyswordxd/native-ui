@@ -61,7 +61,7 @@ export default function KeyboardAvoidScrollView({ children, style, dismissKeyboa
     }, [focusedInput, keyboardHeight]);
 
     return (
-        <SafeAreaView style={{ flexGrow: 1, ...style }}>
+        <SafeAreaView style={{ flex: 1, flexGrow: 1, ...style }}>
             <ScrollView
                 ref={scrollviewRef}
                 onScroll={onScroll}
