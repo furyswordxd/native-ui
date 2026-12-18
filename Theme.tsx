@@ -104,7 +104,7 @@ function getBaseTheme() {
                     color: Colors.secondary,
                     textColor: Colors.white,
                     functionalStyle: ({ color, disableShadow }: { color: string, disableShadow?: boolean }) => ({
-                        backgroundColor: color,
+                        backgroundColor: color || Colors.secondary,
                         ...(!disableShadow && shadowConfig)
                     })
                 },
