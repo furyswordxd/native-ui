@@ -8,13 +8,17 @@ type FunctionalStyle = (props?: any) => Style;
 declare global {
 
     interface ComponentTheme {
+        color?: string;
+        textColor?: string;
         style?: Style;
-        styleWithProps?: FunctionalStyle;
+        functionalStyle?: FunctionalStyle;
         variants?: {
-            [variant: string]: Style;
-        }
-        variantsWithProps?: {
-            [variant: string]: FunctionalStyle;
+            [variant: string]: {
+                color?: string;
+                textColor?: string;
+                style?: Style;
+                functionalStyle?: FunctionalStyle;
+            }
         }
     }
 
@@ -70,13 +74,17 @@ function getBaseTheme() {
             variants: {
                 'heading': {
                     color: Colors.greyScale[0],
-                    fontWeight: '600',
-                    fontSize: 20,
+                    style: {
+                        fontWeight: '600',
+                        fontSize: 20,
+                    }
                 },
                 'key': {
                     color: Colors.greyScale[1],
-                    fontWeight: '600',
-                    fontSize: 14,
+                    style: {
+                        fontWeight: '600',
+                        fontSize: 14,
+                    }
                 },
                 'subtitle': {
                     color: Colors.greyScale[2],
@@ -90,24 +98,36 @@ function getBaseTheme() {
             }
         },
         Button: {
-            style: {
-
-            },
-            variantsWithProps: {
-                'solid': ({ color, disableShadow }: { color: string, disableShadow?: boolean }) => ({
-                    backgroundColor: color,
-                    ...(!disableShadow && shadowConfig)
-                }),
-                'outline': ({ color }: { color: string, disableShadow?: boolean }) => ({
-                    borderWidth: 1,
-                    borderColor: color,
-                }),
-                'ghost': () => ({}),
-                'link': () => ({
-                    paddingVertical: undefined as any,
-                    paddingHorizontal: undefined as any,
-                })
+            variants: {
+                'solid': {
+                    color: Colors.secondary,
+                    textColor: Colors.white,
+                    functionalStyle: ({ color, disableShadow }: { color: string, disableShadow?: boolean }) => ({
+                        backgroundColor: color,
+                        ...(!disableShadow && shadowConfig)
+                    })
+                },
+                'outline': {
+                    color: Colors.secondary,
+                    functionalStyle: ({ color }: { color: string }) => ({
+                        borderWidth: 1,
+                        borderColor: color || Colors.secondary,
+                    })
+                },
+                'ghost': {},
+                'link': {
+                    style: {
+                        paddingVertical: undefined as any,
+                        paddingHorizontal: undefined as any,
+                    }
+                }
             }
+        },
+        IconButton: {
+            color: Colors.secondary,
+        },
+        Icon: {
+            color: Colors.greyScale[1],
         },
         Input: {},
         Divider: {
@@ -116,7 +136,14 @@ function getBaseTheme() {
                 backgroundColor: `${Colors.greyScale[2]}75`,
                 marginTop: 5, marginBottom: 5,
             }
-        }
+        },
+        OverlaySpinner: {
+            color: Colors.primary,
+        },
+        Avatar: {
+            color: Colors.greyScale[1],
+            textColor: Colors.greyScale[4],
+        },
     };
     return theme;
 }
@@ -134,9 +161,18 @@ export function useTheme() {
     return { theme, updateTheme };
 }
 
-export function useComponentTheme(component: string) {
+export function useComponentTheme(component: string, props?: any, variant?: string) {
     const themeState = useHookstate(ThemeState[component]);
     const theme = themeState.get({ noproxy: true }) as ComponentTheme;
+
+    theme.color = theme.variants?.[variant]?.color || theme.color;
+    theme.textColor = theme.variants?.[variant]?.textColor || theme.textColor;
+    theme.style = {
+        ...theme.style,
+        ...theme.functionalStyle?.(props),
+        ...theme.variants?.[variant]?.style,
+        ...theme.variants?.[variant]?.functionalStyle?.(props),
+    };
 
     return { theme };
 }

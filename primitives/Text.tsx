@@ -14,7 +14,7 @@ interface Props extends TextProps {
 }
 
 export default function Text({ variant = 'default', style, children, ...props }: Props) {
-    const { theme } = useComponentTheme('Text');
+    const { theme } = useComponentTheme('Text', props, variant);
     const currentLocale = useCurrentLocale().get();
 
     if (typeof children == 'string') {
@@ -25,13 +25,7 @@ export default function Text({ variant = 'default', style, children, ...props }:
 
     return <DefaultText
         style={{
-
-            ...theme.styleWithProps?.({ variant }),
             ...theme.style,
-
-            ...theme.variantsWithProps?.[variant]?.({ variant }),
-            ...theme.variants?.[variant],
-
             ...style
         }}
         {...props}

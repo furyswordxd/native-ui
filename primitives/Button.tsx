@@ -18,8 +18,10 @@ interface Props extends PressableProps {
 }
 
 
-export default function Button({ variant = 'solid', color = Colors.secondary, textColor, disableShadow = false, title, style, leftElement, rightElement, children, ...props }: Props) {
-    const { theme } = useComponentTheme('Button');
+export default function Button({ variant = 'solid', color, textColor, disableShadow = false, title, style, leftElement, rightElement, children, ...props }: Props) {
+    const { theme } = useComponentTheme('Button', props, variant);
+    color = color || theme.color;
+    textColor = textColor || theme.textColor;
 
     return <Pressable {...props}
         style={({ pressed }) => ({
@@ -33,11 +35,7 @@ export default function Button({ variant = 'solid', color = Colors.secondary, te
             transform: [{ scale: pressed ? 0.97 : 1 }],
             opacity: pressed ? 0.5 : 1,
 
-            ...theme.styleWithProps?.({ variant, color, disableShadow }),
             ...theme.style,
-
-            ...theme.variantsWithProps?.[variant]?.({ variant, color, disableShadow }),
-            ...theme.variants?.[variant],
 
             ...style,
             ...(props.disabled && { opacity: 0.5 })
@@ -46,12 +44,7 @@ export default function Button({ variant = 'solid', color = Colors.secondary, te
         <>
             {leftElement}
             {(title || typeof children == 'string') &&
-                <Text variant="key"
-                    style={{
-                        ...(variant == 'solid' && { color: textColor || Colors.white }),
-                        ...(variant != 'solid' && { color: textColor || color }),
-                    }}
-                >
+                <Text variant="key" style={{ color: textColor || color }}>
                     {title || children}
                 </Text>}
             {typeof children != 'string' && children}

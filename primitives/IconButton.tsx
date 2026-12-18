@@ -1,8 +1,8 @@
 import React from "react";
-import { Platform, PressableProps, ViewStyle } from "react-native";
-import Colors from "../Colors";
+import { PressableProps, ViewStyle } from "react-native";
 import Icon from "./Icon";
 import Button from "./Button";
+import { useComponentTheme } from "../Theme";
 
 interface Props extends PressableProps {
     name: string;
@@ -13,7 +13,10 @@ interface Props extends PressableProps {
     style?: ViewStyle;
 }
 
-export default function IconButton({ name, type, size, color = Colors.secondary, style, ...props }: Props) {
+export default function IconButton({ name, type, size, color, style, ...props }: Props) {
+    const { theme } = useComponentTheme('IconButton');
+    color = color || theme.color;
+
     return (
         <Button variant="link" style={{ padding: 10, ...style }} {...props}>
             <Icon name={name} type={type} size={size} color={color} />

@@ -19,7 +19,7 @@ export default function Toast({ message, onClose }: Props) {
 
     let backgroundColor = Colors.greyScale[1];
     switch (status) {
-        case 'info': backgroundColor = Colors.primary; break;
+        case 'info': backgroundColor = Colors.info; break;
         case 'success': backgroundColor = Colors.success; break;
         case 'error': backgroundColor = Colors.error; break;
     }

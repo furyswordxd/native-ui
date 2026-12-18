@@ -3,14 +3,20 @@ import { ViewStyle, ActivityIndicator } from "react-native";
 import View from "../layout/View";
 import Text from "../primitives/Text";
 import Colors from "../Colors";
+import { useComponentTheme } from "../Theme";
 
 interface Props {
     message?: string;
     opacity?: number;
     style?: ViewStyle;
+    color?: string;
 }
 
-export default function OverlaySpinner({ message, opacity, style }: Props) {
+export default function OverlaySpinner({ message, opacity, style, color }: Props) {
+
+    const { theme } = useComponentTheme('OverlaySpinner');
+    color = color || theme.color;
+
     return (
         <View
             style={{
@@ -21,7 +27,7 @@ export default function OverlaySpinner({ message, opacity, style }: Props) {
                 ...style
             }}
         >
-            <ActivityIndicator size="large" color={Colors.primary} />
+            <ActivityIndicator size="large" color={color} />
             {message && <Text>{message}</Text>}
         </View>
     );

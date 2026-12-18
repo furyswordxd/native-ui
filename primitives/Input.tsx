@@ -27,7 +27,7 @@ export default forwardRef(function Input(
     { label, leftElement, rightElement, style, error, disabled, returnKeyType, ...props }: Props,
     ref: React.ForwardedRef<TextInput>) {
 
-    const { theme } = useComponentTheme('Input');
+    const { theme } = useComponentTheme('Input', props);
     const { setFocusedInput } = useFocusedInput();
 
     const [isFocused, setFocused] = useState(false);

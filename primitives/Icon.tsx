@@ -15,7 +15,7 @@ import Octicons from "react-native-vector-icons/Octicons";
 import SimpleLineIcons from "react-native-vector-icons/SimpleLineIcons";
 import Zocial from "react-native-vector-icons/Zocial";
 
-import Colors from "../Colors";
+import { useComponentTheme } from "../Theme";
 
 interface Props {
     name: string;
@@ -25,7 +25,10 @@ interface Props {
     color?: string;
 }
 
-export default function Icon({ name, size = 24, color = Colors.greyScale[1], type = 'MaterialCommunity' }: Props) {
+export default function Icon({ name, size = 24, color, type = 'MaterialCommunity' }: Props) {
+    const { theme } = useComponentTheme('Icon');
+    color = color || theme.color;
+
     switch (type) {
         case "AntDesign":
             return <AntDesign name={name} size={size} color={color} />;
