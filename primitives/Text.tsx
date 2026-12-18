@@ -24,8 +24,8 @@ export default function Text({ variant = 'default', style, children, ...props }:
 
     return <DefaultText
         style={{
-            color: theme.color || theme.textColor,
             ...theme.style,
+            color: theme.color || theme.textColor,
             ...style
         }}
         {...props}
