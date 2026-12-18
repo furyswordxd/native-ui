@@ -1,6 +1,5 @@
 import React from "react";
 import { Text as DefaultText, TextStyle, TextProps } from "react-native";
-import Colors from "../Colors";
 import { useComponentTheme } from "../Theme";
 import useCurrentLocale from "../Localization";
 
@@ -25,6 +24,7 @@ export default function Text({ variant = 'default', style, children, ...props }:
 
     return <DefaultText
         style={{
+            color: theme.color || theme.textColor,
             ...theme.style,
             ...style
         }}
