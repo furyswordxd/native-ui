@@ -21,7 +21,7 @@ function RadioItem({ isSelected, option, setSelectedOption }: RadioItemProps) {
         <Button variant="ghost" onPress={() => { setSelectedOption(option) }}>
             <HStack>
                 <Icon size={24} name={isSelected ? 'radiobox-marked' : 'radiobox-blank'}
-                    color={isSelected ? Colors.primary : Colors.greyScale[1]}
+                    color={isSelected ? Colors.secondary : Colors.greyScale[1]}
                 />
                 <Text>{option.label}</Text>
             </HStack>
