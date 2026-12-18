@@ -41,7 +41,10 @@ export default function Button({ variant = 'solid', color, textColor, disableSha
         <>
             {leftElement}
             {(title || typeof children == 'string') &&
-                <Text variant="key" style={{ color: textColor || color }}>
+                <Text
+                    variant={variant == 'link' ? 'subtitle' : 'key'}
+                    style={{ color: textColor || color }}
+                >
                     {title || children}
                 </Text>}
             {typeof children != 'string' && children}
