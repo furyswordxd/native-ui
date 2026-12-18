@@ -1,9 +1,7 @@
 import React from "react";
-import { Platform, Pressable, PressableProps, ViewStyle, StyleSheet } from "react-native";
-import Colors from "../Colors";
+import { Platform, Pressable, PressableProps, ViewStyle } from "react-native";
 import Text from "./Text";
 import { useComponentTheme } from "../Theme";
-import View from "../layout/View";
 
 interface Props extends PressableProps {
     color?: string;
@@ -32,13 +30,12 @@ export default function Button({ variant = 'solid', color, textColor, disableSha
             paddingVertical: 10,
             paddingHorizontal: 20,
 
-            transform: [{ scale: pressed ? 0.97 : 1 }],
-            opacity: pressed ? 0.5 : 1,
-
             ...theme.style,
-
             ...style,
-            ...(props.disabled && { opacity: 0.5 })
+
+            ...(props.disabled && { opacity: 0.5 }),
+            transform: pressed ? [{ scale: 0.97 }] : style?.transform || [],
+            opacity: pressed ? 0.5 : style?.opacity,
         })}
     >
         <>

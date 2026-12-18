@@ -1,6 +1,7 @@
 import { hookstate, useHookstate } from "@hookstate/core";
 import { ImageStyle, TextStyle, ViewStyle } from "react-native";
 import Colors from "./Colors";
+import { useMemo } from "react";
 
 type Style = TextStyle | ViewStyle | ImageStyle;
 type FunctionalStyle = (props?: any) => Style;
@@ -10,17 +11,16 @@ declare global {
     interface ComponentTheme {
         color?: string;
         textColor?: string;
-        defaultStyle?: Style;
+        style?: Style;
         functionalStyle?: FunctionalStyle;
         variants?: {
             [variant: string]: {
                 color?: string;
                 textColor?: string;
-                defaultStyle?: Style;
+                style?: Style;
                 functionalStyle?: FunctionalStyle;
             }
         }
-        style?: Style;
     }
 
     interface ThemeType {
@@ -41,13 +41,13 @@ function getBaseTheme() {
     const theme: ThemeType = {
         Box: {},
         View: {
-            defaultStyle: {
+            style: {
                 width: '100%',
                 gap: 5,
             }
         },
         Card: {
-            defaultStyle: {
+            style: {
                 backgroundColor: Colors.foreground,
                 borderRadius: 10,
                 padding: 20,
@@ -55,12 +55,12 @@ function getBaseTheme() {
         },
         VStack: {},
         HStack: {
-            defaultStyle: {
+            style: {
                 alignItems: 'center'
             }
         },
         ScrollView: {
-            defaultStyle: {
+            style: {
                 alignItems: 'center',
                 minHeight: '100%',
                 flexGrow: 1
@@ -68,21 +68,21 @@ function getBaseTheme() {
         },
         Image: {},
         Text: {
-            defaultStyle: {
+            style: {
                 fontSize: 13,
                 fontWeight: '500',
             },
             variants: {
                 'heading': {
                     color: Colors.greyScale[0],
-                    defaultStyle: {
+                    style: {
                         fontWeight: '600',
                         fontSize: 20,
                     }
                 },
                 'key': {
                     color: Colors.greyScale[1],
-                    defaultStyle: {
+                    style: {
                         fontWeight: '600',
                         fontSize: 14,
                     }
@@ -117,7 +117,7 @@ function getBaseTheme() {
                 },
                 'ghost': {},
                 'link': {
-                    defaultStyle: {
+                    style: {
                         paddingVertical: undefined as any,
                         paddingHorizontal: undefined as any,
                     }
@@ -132,7 +132,7 @@ function getBaseTheme() {
         },
         Input: {},
         Divider: {
-            defaultStyle: {
+            style: {
                 height: 1,
                 backgroundColor: `${Colors.greyScale[2]}75`,
                 marginTop: 5, marginBottom: 5,
@@ -166,14 +166,14 @@ export function useComponentTheme(component: string, props?: any, variant?: stri
     const themeState = useHookstate(ThemeState[component]);
     const theme = themeState.get({ noproxy: true }) as ComponentTheme;
 
-    theme.color = theme.variants?.[variant]?.color || theme.color;
-    theme.textColor = theme.variants?.[variant]?.textColor || theme.textColor;
-    theme.style = {
-        ...theme.defaultStyle,
+    const color = theme.variants?.[variant]?.color || theme.color;
+    const textColor = theme.variants?.[variant]?.textColor || theme.textColor;
+    const style = useMemo(() => ({
+        ...theme.style,
         ...theme.functionalStyle?.(props),
-        ...theme.variants?.[variant]?.defaultStyle,
+        ...theme.variants?.[variant]?.style,
         ...theme.variants?.[variant]?.functionalStyle?.(props),
-    };
+    }), [theme, props, variant]);
 
-    return { theme };
+    return { theme: { color, textColor, style } };
 }
