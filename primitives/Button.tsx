@@ -19,7 +19,7 @@ interface Props extends PressableProps {
 
 
 export default function Button({ variant = 'solid', color, textColor, disableShadow = false, title, style, leftElement, rightElement, children, ...props }: Props) {
-    const { theme } = useComponentTheme('Button', props, variant);
+    const { theme } = useComponentTheme('Button', { color, textColor, disableShadow }, variant);
     color = color || theme.color;
     textColor = textColor || theme.textColor;
 

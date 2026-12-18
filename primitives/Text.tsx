@@ -14,7 +14,7 @@ interface Props extends TextProps {
 }
 
 export default function Text({ variant = 'default', style, children, ...props }: Props) {
-    const { theme } = useComponentTheme('Text', props, variant);
+    const { theme } = useComponentTheme('Text', {}, variant);
     const currentLocale = useCurrentLocale().get();
 
     if (typeof children == 'string') {
