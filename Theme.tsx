@@ -10,16 +10,17 @@ declare global {
     interface ComponentTheme {
         color?: string;
         textColor?: string;
-        style?: Style;
+        defaultStyle?: Style;
         functionalStyle?: FunctionalStyle;
         variants?: {
             [variant: string]: {
                 color?: string;
                 textColor?: string;
-                style?: Style;
+                defaultStyle?: Style;
                 functionalStyle?: FunctionalStyle;
             }
         }
+        style?: Style;
     }
 
     interface ThemeType {
@@ -40,13 +41,13 @@ function getBaseTheme() {
     const theme: ThemeType = {
         Box: {},
         View: {
-            style: {
+            defaultStyle: {
                 width: '100%',
                 gap: 5,
             }
         },
         Card: {
-            style: {
+            defaultStyle: {
                 backgroundColor: Colors.foreground,
                 borderRadius: 10,
                 padding: 20,
@@ -54,12 +55,12 @@ function getBaseTheme() {
         },
         VStack: {},
         HStack: {
-            style: {
+            defaultStyle: {
                 alignItems: 'center'
             }
         },
         ScrollView: {
-            style: {
+            defaultStyle: {
                 alignItems: 'center',
                 minHeight: '100%',
                 flexGrow: 1
@@ -67,21 +68,21 @@ function getBaseTheme() {
         },
         Image: {},
         Text: {
-            style: {
+            defaultStyle: {
                 fontSize: 13,
                 fontWeight: '500',
             },
             variants: {
                 'heading': {
                     color: Colors.greyScale[0],
-                    style: {
+                    defaultStyle: {
                         fontWeight: '600',
                         fontSize: 20,
                     }
                 },
                 'key': {
                     color: Colors.greyScale[1],
-                    style: {
+                    defaultStyle: {
                         fontWeight: '600',
                         fontSize: 14,
                     }
@@ -116,7 +117,7 @@ function getBaseTheme() {
                 },
                 'ghost': {},
                 'link': {
-                    style: {
+                    defaultStyle: {
                         paddingVertical: undefined as any,
                         paddingHorizontal: undefined as any,
                     }
@@ -131,7 +132,7 @@ function getBaseTheme() {
         },
         Input: {},
         Divider: {
-            style: {
+            defaultStyle: {
                 height: 1,
                 backgroundColor: `${Colors.greyScale[2]}75`,
                 marginTop: 5, marginBottom: 5,
@@ -168,9 +169,9 @@ export function useComponentTheme(component: string, props?: any, variant?: stri
     theme.color = theme.variants?.[variant]?.color || theme.color;
     theme.textColor = theme.variants?.[variant]?.textColor || theme.textColor;
     theme.style = {
-        ...theme.style,
+        ...theme.defaultStyle,
         ...theme.functionalStyle?.(props),
-        ...theme.variants?.[variant]?.style,
+        ...theme.variants?.[variant]?.defaultStyle,
         ...theme.variants?.[variant]?.functionalStyle?.(props),
     };
 
