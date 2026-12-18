@@ -50,7 +50,7 @@ export default forwardRef(function Input(
                 borderWidth: 1, paddingHorizontal: 10, alignItems: 'center',
                 borderRadius: 10, height: 50,
                 borderColor: isFocused ? `${Colors.primary}50` : Colors.greyScale[2],
-                backgroundColor: isFocused && `${Colors.greyScale[2]}20`,
+                backgroundColor: isFocused && `${Colors.greyScale[2]}0A`,
             }}>
                 {leftElement}
                 <TextInput
