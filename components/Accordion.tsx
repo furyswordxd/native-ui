@@ -52,7 +52,7 @@ function Accordion({ defaultIsOpen = false, title, content, onOpen, onClose }: P
             <Button variant="link" onPress={() => setIsOpen(o => !o)}>
                 <HStack style={{ width: '100%', paddingRight: 10 }}>
                     <Box style={{ flex: 1 }}>{title}</Box>
-                    <Icon name={isOpen ? 'chevron-up' : 'chevron-down'} />
+                    <Icon name={isOpen ? 'chevron-up' : 'chevron-down'} size={20} />
                 </HStack>
             </Button>
             <View>
