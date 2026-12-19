@@ -33,9 +33,9 @@ export default function Button({ variant = 'solid', color, textColor, disableSha
             ...theme.style,
             ...style,
 
-            ...(props.disabled && { opacity: 0.5 }),
             transform: pressed ? [{ scale: 0.97 }] : style?.transform || [],
             opacity: pressed ? 0.5 : style?.opacity,
+            ...(props.disabled && { opacity: 0.5 }),
         })}
     >
         <>
