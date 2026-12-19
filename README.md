@@ -157,7 +157,13 @@ extendTheme({
         },
         variants: {
             'ghost': {
-                paddingVertical: 20
+                style: {
+                    paddingVertical: 20,
+                    borderWidth: 1
+                }
+                functionalStyle: ({ color }: { color: string }) => ({
+                    borderColor: color,
+                })
             }
         }
     },
