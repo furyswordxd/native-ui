@@ -1,3 +1,13 @@
+import "react-native";
+
+declare module "react-native" {
+    interface FlexStyle {
+        gap?: number | string;
+        rowGap?: number | string;
+        columnGap?: number | string;
+    }
+}
+
 type Message = {
     id?: string;
     title?: string;
