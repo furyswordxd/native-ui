@@ -5,7 +5,7 @@ import Entypo, { type EntypoIconName } from "@react-native-vector-icons/entypo";
 import EvilIcons, { type EvilIconsIconName } from "@react-native-vector-icons/evil-icons";
 import Feather, { type FeatherIconName } from "@react-native-vector-icons/feather";
 import FontAwesome, { type FontAwesomeIconName } from "@react-native-vector-icons/fontawesome";
-import FontAwesome5, { type FontAwesome5IconName } from "@react-native-vector-icons/fontawesome5";
+import FontAwesome5, { type FontAwesome5SolidIconName } from "@react-native-vector-icons/fontawesome5";
 import Fontisto, { type FontistoIconName } from "@react-native-vector-icons/fontisto";
 import Foundation, { type FoundationIconName } from "@react-native-vector-icons/foundation";
 import Ionicons, { type IoniconsIconName } from "@react-native-vector-icons/ionicons";
@@ -25,7 +25,7 @@ type IconNameMap = {
     EvilIcons: EvilIconsIconName;
     Feather: FeatherIconName;
     FontAwesome: FontAwesomeIconName;
-    FontAwesome5: FontAwesome5IconName;
+    FontAwesome5: FontAwesome5SolidIconName;
     Fontisto: FontistoIconName;
     Foundation: FoundationIconName;
     Ionicons: IoniconsIconName;
@@ -60,7 +60,7 @@ export default function Icon<T extends IconType = 'MaterialCommunity'>({
         case "Feather":
             return <Feather name={name as FeatherIconName} size={size} color={color} />;
         case "FontAwesome5":
-            return <FontAwesome5 {...({ name, size, color } as React.ComponentProps<typeof FontAwesome5>)} />;
+            return <FontAwesome5 iconStyle='solid' name={name as FontAwesome5SolidIconName} size={size} color={color} />;
         case "FontAwesome":
             return <FontAwesome name={name as FontAwesomeIconName} size={size} color={color} />;
         case "Fontisto":
