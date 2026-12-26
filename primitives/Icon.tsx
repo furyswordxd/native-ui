@@ -1,66 +1,85 @@
 import React from "react";
 import "./IconSetup";
-import AntDesign from "react-native-vector-icons/AntDesign";
-import Entypo from "react-native-vector-icons/Entypo";
-import EvilIcons from "react-native-vector-icons/EvilIcons";
-import Feather from "react-native-vector-icons/Feather";
-import FontAwesome from 'react-native-vector-icons/FontAwesome';
-import FontAwesome5 from 'react-native-vector-icons/FontAwesome5';
-import Fontisto from "react-native-vector-icons/Fontisto";
-import Foundation from "react-native-vector-icons/Foundation";
-import Ionicons from "react-native-vector-icons/Ionicons";
-import MaterialIcon from "react-native-vector-icons/MaterialIcons";
-import MaterialCommunityIcon from "react-native-vector-icons/MaterialCommunityIcons";
-import Octicons from "react-native-vector-icons/Octicons";
-import SimpleLineIcons from "react-native-vector-icons/SimpleLineIcons";
-import Zocial from "react-native-vector-icons/Zocial";
+import AntDesign, { type AntDesignIconName } from "@react-native-vector-icons/ant-design/src/static";
+import Entypo, { type EntypoIconName } from "@react-native-vector-icons/entypo/src/static";
+import EvilIcons, { type EvilIconsIconName } from "@react-native-vector-icons/evil-icons/src/static";
+import Feather, { type FeatherIconName } from "@react-native-vector-icons/feather/src/static";
+import FontAwesome, { type FontAwesomeIconName } from "@react-native-vector-icons/fontawesome/src/static";
+import FontAwesome5, { type FontAwesome5IconName } from "@react-native-vector-icons/fontawesome5/src/static";
+import Fontisto, { type FontistoIconName } from "@react-native-vector-icons/fontisto/src/static";
+import Foundation, { type FoundationIconName } from "@react-native-vector-icons/foundation/src/static";
+import Ionicons, { type IoniconsIconName } from "@react-native-vector-icons/ionicons/src/static";
+import MaterialIcon, { type MaterialIconsIconName } from "@react-native-vector-icons/material-icons/src/static";
+import MaterialDesignIcon, { type MaterialDesignIconsIconName } from "@react-native-vector-icons/material-design-icons/src/static";
+import Octicons, { type OcticonsIconName } from "@react-native-vector-icons/octicons/src/static";
+import SimpleLineIcons, { type SimpleLineIconsIconName } from "@react-native-vector-icons/simple-line-icons/src/static";
+import Zocial, { type ZocialIconName } from "@react-native-vector-icons/zocial/src/static";
 
 import { useComponentTheme } from "../Theme";
 
-interface Props {
-    name: string;
-    type?: 'AntDesign' | 'Fontisto' | 'Material' | 'MaterialCommunity' | 'Entypo' | 'FontAwesome5' | 'Ionicons' | 'Zocial'
-    | 'EvilIcons' | 'Feather' | 'FontAwesome' | 'Foundation' | 'Octicons' | 'SimpleLineIcons';
+type IconNameMap = {
+    MaterialCommunity: MaterialDesignIconsIconName;
+    MaterialDesign: MaterialDesignIconsIconName;
+    AntDesign: AntDesignIconName;
+    Entypo: EntypoIconName;
+    EvilIcons: EvilIconsIconName;
+    Feather: FeatherIconName;
+    FontAwesome: FontAwesomeIconName;
+    FontAwesome5: FontAwesome5IconName;
+    Fontisto: FontistoIconName;
+    Foundation: FoundationIconName;
+    Ionicons: IoniconsIconName;
+    Material: MaterialIconsIconName;
+    Octicons: OcticonsIconName;
+    SimpleLineIcons: SimpleLineIconsIconName;
+    Zocial: ZocialIconName;
+};
+
+export type IconType = keyof IconNameMap;
+
+export type IconProps<T extends IconType = 'MaterialCommunity'> = {
+    name: IconNameMap[T];
+    type?: T;
     size?: number;
     color?: string;
-}
+};
 
-export default function Icon({ name, size = 24, color, type = 'MaterialCommunity' }: Props) {
+export default function Icon<T extends IconType = 'MaterialCommunity'>({
+    name, size = 24, color, type
+}: IconProps<T>) {
     const { theme } = useComponentTheme('Icon');
     color = color || theme.color;
 
     switch (type) {
         case "AntDesign":
-            return <AntDesign name={name} size={size} color={color} />;
+            return <AntDesign name={name as AntDesignIconName} size={size} color={color} />;
         case "Entypo":
-            return <Entypo name={name} size={size} color={color} />;
+            return <Entypo name={name as EntypoIconName} size={size} color={color} />;
         case "EvilIcons":
-            return <EvilIcons name={name} size={size} color={color} />;
+            return <EvilIcons name={name as EvilIconsIconName} size={size} color={color} />;
         case "Feather":
-            return <Feather name={name} size={size} color={color} />;
+            return <Feather name={name as FeatherIconName} size={size} color={color} />;
         case "FontAwesome5":
-            return <FontAwesome5 name={name} size={size} color={color} />;
+            return <FontAwesome5 {...({ name, size, color } as React.ComponentProps<typeof FontAwesome5>)} />;
         case "FontAwesome":
-            return <FontAwesome name={name} size={size} color={color} />;
+            return <FontAwesome name={name as FontAwesomeIconName} size={size} color={color} />;
         case "Fontisto":
-            return <Fontisto name={name} size={size} color={color} />;
+            return <Fontisto name={name as FontistoIconName} size={size} color={color} />;
         case "Foundation":
-            return <Foundation name={name} size={size} color={color} />;
+            return <Foundation name={name as FoundationIconName} size={size} color={color} />;
         case "Ionicons":
-            return <Ionicons name={name} size={size} color={color} />;
+            return <Ionicons name={name as IoniconsIconName} size={size} color={color} />;
         case "Material":
-            return <MaterialIcon name={name} size={size} color={color} />;
-        case "MaterialCommunity":
-            return <MaterialCommunityIcon name={name} size={size} color={color} />;
+            return <MaterialIcon name={name as MaterialIconsIconName} size={size} color={color} />;
         case "Octicons":
-            return <Octicons name={name} size={size} color={color} />;
+            return <Octicons name={name as OcticonsIconName} size={size} color={color} />;
         case "SimpleLineIcons":
-            return <SimpleLineIcons name={name} size={size} color={color} />;
+            return <SimpleLineIcons name={name as SimpleLineIconsIconName} size={size} color={color} />;
         case "Zocial":
-            return <Zocial name={name} size={size} color={color} />;
+            return <Zocial name={name as ZocialIconName} size={size} color={color} />;
+        case "MaterialCommunity":
+        case "MaterialDesign":
         default:
-            return <MaterialCommunityIcon name={name} size={size} color={color} />;
+            return <MaterialDesignIcon name={name as MaterialDesignIconsIconName} size={size} color={color} />;
     }
 }
-
-

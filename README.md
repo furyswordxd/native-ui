@@ -14,7 +14,7 @@ npm install react-native-native-ui
 ```
 - Install dependencies
 ```
-npm install react-native-vector-icons@10.2.0 @hookstate/core
+npm install @hookstate/core react-native-safe-area-context
 ```
 - Wrap your App with the UI Context Provider
 ```
