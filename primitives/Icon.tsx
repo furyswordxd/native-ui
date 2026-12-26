@@ -1,19 +1,19 @@
 import React from "react";
 import "./IconSetup";
-import AntDesign, { type AntDesignIconName } from "@react-native-vector-icons/ant-design/src/static";
-import Entypo, { type EntypoIconName } from "@react-native-vector-icons/entypo/src/static";
-import EvilIcons, { type EvilIconsIconName } from "@react-native-vector-icons/evil-icons/src/static";
-import Feather, { type FeatherIconName } from "@react-native-vector-icons/feather/src/static";
-import FontAwesome, { type FontAwesomeIconName } from "@react-native-vector-icons/fontawesome/src/static";
-import FontAwesome5, { type FontAwesome5IconName } from "@react-native-vector-icons/fontawesome5/src/static";
-import Fontisto, { type FontistoIconName } from "@react-native-vector-icons/fontisto/src/static";
-import Foundation, { type FoundationIconName } from "@react-native-vector-icons/foundation/src/static";
-import Ionicons, { type IoniconsIconName } from "@react-native-vector-icons/ionicons/src/static";
-import MaterialIcon, { type MaterialIconsIconName } from "@react-native-vector-icons/material-icons/src/static";
-import MaterialDesignIcon, { type MaterialDesignIconsIconName } from "@react-native-vector-icons/material-design-icons/src/static";
-import Octicons, { type OcticonsIconName } from "@react-native-vector-icons/octicons/src/static";
-import SimpleLineIcons, { type SimpleLineIconsIconName } from "@react-native-vector-icons/simple-line-icons/src/static";
-import Zocial, { type ZocialIconName } from "@react-native-vector-icons/zocial/src/static";
+import AntDesign, { type AntDesignIconName } from "@react-native-vector-icons/ant-design";
+import Entypo, { type EntypoIconName } from "@react-native-vector-icons/entypo";
+import EvilIcons, { type EvilIconsIconName } from "@react-native-vector-icons/evil-icons";
+import Feather, { type FeatherIconName } from "@react-native-vector-icons/feather";
+import FontAwesome, { type FontAwesomeIconName } from "@react-native-vector-icons/fontawesome";
+import FontAwesome5, { type FontAwesome5IconName } from "@react-native-vector-icons/fontawesome5";
+import Fontisto, { type FontistoIconName } from "@react-native-vector-icons/fontisto";
+import Foundation, { type FoundationIconName } from "@react-native-vector-icons/foundation";
+import Ionicons, { type IoniconsIconName } from "@react-native-vector-icons/ionicons";
+import MaterialIcon, { type MaterialIconsIconName } from "@react-native-vector-icons/material-icons";
+import MaterialDesignIcon, { type MaterialDesignIconsIconName } from "@react-native-vector-icons/material-design-icons";
+import Octicons, { type OcticonsIconName } from "@react-native-vector-icons/octicons";
+import SimpleLineIcons, { type SimpleLineIconsIconName } from "@react-native-vector-icons/simple-line-icons";
+import Zocial, { type ZocialIconName } from "@react-native-vector-icons/zocial";
 
 import { useComponentTheme } from "../Theme";
 
