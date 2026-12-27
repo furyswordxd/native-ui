@@ -17,6 +17,11 @@ import Zocial, { type ZocialIconName } from "@react-native-vector-icons/zocial";
 
 import { useComponentTheme } from "../Theme";
 
+export type IconNames = MaterialDesignIconsIconName | AntDesignIconName | EntypoIconName |
+    EvilIconsIconName | FeatherIconName | FontAwesomeIconName | FontAwesome5SolidIconName |
+    FontistoIconName | FoundationIconName | IoniconsIconName | MaterialIconsIconName |
+    OcticonsIconName | SimpleLineIconsIconName | ZocialIconName;
+
 type IconNameMap = {
     MaterialCommunity: MaterialDesignIconsIconName;
     MaterialDesign: MaterialDesignIconsIconName;
@@ -37,14 +42,14 @@ type IconNameMap = {
 
 export type IconType = keyof IconNameMap;
 
-export type IconProps<T extends IconType = 'MaterialCommunity'> = {
+export type IconProps<T extends IconType = 'MaterialDesign'> = {
     name: IconNameMap[T];
     type?: T;
     size?: number;
     color?: string;
 };
 
-export default function Icon<T extends IconType = 'MaterialCommunity'>({
+export default function Icon<T extends IconType = 'MaterialDesign'>({
     name, size = 24, color, type
 }: IconProps<T>) {
     const { theme } = useComponentTheme('Icon');
