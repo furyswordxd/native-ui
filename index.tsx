@@ -37,3 +37,5 @@ export { default as Colors, updateColors } from './Colors';
 export { useTheme } from './Theme';
 export { default as useCurrentLocale } from './Localization';
 
+// Types
+export type { IconType, IconNames } from './primitives/Icon';
