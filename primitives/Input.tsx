@@ -1,5 +1,5 @@
 import React, { forwardRef, useState, RefObject } from "react";
-import { Platform, TextInput, TextInputProps, TextStyle, FocusEvent, BlurEvent } from "react-native";
+import { Platform, TextInput, TextInputProps, TextStyle, StyleProp, FocusEvent, BlurEvent, TextInputInstance } from "react-native";
 import HStack from "../layout/HStack";
 import View from "../layout/View";
 import Colors from "../Colors";
@@ -8,11 +8,11 @@ import { useComponentTheme } from "../Theme";
 import { useFocusedInput } from "../Provider";
 
 interface Props extends TextInputProps {
-    ref?: RefObject<TextInput>;
+    ref?: RefObject<TextInputInstance>;
     label?: string;
     leftElement?: React.JSX.Element;
     rightElement?: React.JSX.Element;
-    style?: TextStyle;
+    style?: StyleProp<TextStyle>;
     error?: string;
     disabled?: boolean;
 }
@@ -25,7 +25,7 @@ if (Platform.OS == 'web') {
 
 export default forwardRef(function Input(
     { label, leftElement, rightElement, style, error, disabled, returnKeyType, ...props }: Props,
-    ref: React.ForwardedRef<TextInput>) {
+    ref: React.ForwardedRef<TextInputInstance>) {
 
     const { theme } = useComponentTheme('Input');
     const { setFocusedInput } = useFocusedInput();
